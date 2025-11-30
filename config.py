@@ -5,7 +5,7 @@ load_dotenv()
 
 # Groq API Configuration
 GROQ_API_KEY = os.getenv('GROQ_API_KEY')
-GROQ_MODEL = "llama-3.1-8b-instant"  # Using DeepSeek Chat model (most reliable and widely available)
+GROQ_MODEL = "llama-3.1-8b-instant"
 # Alternative models you can try:
 # "deepseek-r1-distill-qwen-32b" - For reasoning tasks (if available)
 # "llama-3.1-70b-versatile" - Alternative high-performance model

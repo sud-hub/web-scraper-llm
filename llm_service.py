@@ -2,7 +2,7 @@ from groq import Groq
 from typing import List, Dict
 
 class LLMService:
-    """Service for interacting with Groq API and DeepSeek model"""
+    """Service for interacting with Groq API and open source LLMs"""
     
     def __init__(self, groq_client: Groq, model: str):
         self.client = groq_client
