@@ -1,0 +1,10 @@
+crawl4ai
+groq
+flask
+flask-cors
+python-dotenv
+playwright
+beautifulsoup4
+requests
+aiohttp
+

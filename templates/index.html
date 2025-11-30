@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India News Scraper - AI-Powered News Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-newspaper"></i>
+                    India News Scraper
+                </h1>
+                <p class="tagline">AI-Powered News Search from Top Indian News Platforms</p>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Enter a news topic to search..."
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="search-btn">
+                        <span class="btn-text">Search</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="search-hint">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Searching: The Hindu, Times of India, Indian Express, Hindustan Times, NDTV</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator hidden">
+            <div class="spinner"></div>
+            <p>Enhancing query and scraping news articles...</p>
+            <div class="loading-steps">
+                <div class="step active">
+                    <i class="fas fa-magic"></i>
+                    <span>Enhancing search query</span>
+                </div>
+                <div class="step">
+                    <i class="fas fa-spider"></i>
+                    <span>Scraping news websites</span>
+                </div>
+                <div class="step">
+                    <i class="fas fa-brain"></i>
+                    <span>Generating summary</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section hidden">
+            <!-- Query Info -->
+            <div class="query-info">
+                <div class="query-item">
+                    <span class="query-label">Original Query:</span>
+                    <span id="originalQuery" class="query-value"></span>
+                </div>
+                <div class="query-item">
+                    <span class="query-label">Enhanced Query:</span>
+                    <span id="enhancedQuery" class="query-value enhanced"></span>
+                </div>
+            </div>
+
+            <!-- Summary Section -->
+            <section class="summary-section">
+                <h2 class="section-title">
+                    <i class="fas fa-file-alt"></i>
+                    AI-Generated Summary
+                </h2>
+                <div id="summaryContent" class="summary-content"></div>
+            </section>
+
+            <!-- Articles Section -->
+            <section class="articles-section">
+                <div class="articles-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-list"></i>
+                        News Articles
+                        <span id="articleCount" class="article-count"></span>
+                    </h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="the-hindu">The Hindu</button>
+                        <button class="filter-btn" data-filter="times-of-india">Times of India</button>
+                        <button class="filter-btn" data-filter="indian-express">Indian Express</button>
+                        <button class="filter-btn" data-filter="hindustan-times">Hindustan Times</button>
+                        <button class="filter-btn" data-filter="ndtv">NDTV</button>
+                    </div>
+                </div>
+                <div id="articlesContainer" class="articles-container"></div>
+            </section>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-message hidden">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorText"></span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
